@@ -1,0 +1,82 @@
+producer,consumer,best_lag_days,corr_at_best,corr_lag0
+Chintamani,Bengaluru,0,0.285,0.285
+Chintamani,Coimbatore,1,0.555,0.496
+Chintamani,Hyderabad,0,0.517,0.517
+Chintamani,Kochi,2,0.515,0.46
+Chintamani,Madurai,1,0.564,0.54
+Chintamani,Mumbai,0,0.35,0.35
+Chintamani,Nagpur,0,0.422,0.422
+Chintamani,Pune,2,0.283,0.226
+Chintamani,Thiruvananthapuram,9,0.279,0.116
+Kolar,Bengaluru,2,0.278,0.245
+Kolar,Coimbatore,2,0.499,0.39
+Kolar,Hyderabad,1,0.501,0.493
+Kolar,Kochi,3,0.515,0.396
+Kolar,Madurai,1,0.503,0.496
+Kolar,Mumbai,1,0.282,0.245
+Kolar,Nagpur,0,0.42,0.42
+Kolar,Pune,0,0.221,0.221
+Kolar,Thiruvananthapuram,8,0.232,0.165
+Madanapalli,Bengaluru,6,0.301,0.235
+Madanapalli,Coimbatore,2,0.68,0.534
+Madanapalli,Hyderabad,1,0.602,0.577
+Madanapalli,Kochi,2,0.635,0.439
+Madanapalli,Madurai,1,0.727,0.671
+Madanapalli,Mumbai,2,0.345,0.284
+Madanapalli,Nagpur,1,0.457,0.452
+Madanapalli,Pune,1,0.264,0.233
+Madanapalli,Thiruvananthapuram,8,0.379,0.097
+Mulakalacheruvu,Bengaluru,0,0.276,0.276
+Mulakalacheruvu,Coimbatore,1,0.642,0.634
+Mulakalacheruvu,Hyderabad,0,0.553,0.553
+Mulakalacheruvu,Kochi,1,0.542,0.479
+Mulakalacheruvu,Madurai,0,0.648,0.648
+Mulakalacheruvu,Mumbai,1,0.29,0.259
+Mulakalacheruvu,Nagpur,0,0.371,0.371
+Mulakalacheruvu,Pune,2,0.253,0.199
+Mulakalacheruvu,Thiruvananthapuram,7,0.403,0.108
+Narayangaon,Bengaluru,2,0.258,0.195
+Narayangaon,Coimbatore,1,0.35,0.313
+Narayangaon,Hyderabad,0,0.304,0.304
+Narayangaon,Kochi,4,0.415,0.285
+Narayangaon,Madurai,3,0.275,0.269
+Narayangaon,Mumbai,2,0.457,0.393
+Narayangaon,Nagpur,1,0.413,0.409
+Narayangaon,Pune,2,0.396,0.332
+Narayangaon,Thiruvananthapuram,10,0.21,0.003
+Nashik,Bengaluru,2,0.248,0.213
+Nashik,Coimbatore,0,0.272,0.272
+Nashik,Hyderabad,0,0.295,0.295
+Nashik,Kochi,4,0.351,0.295
+Nashik,Madurai,2,0.24,0.181
+Nashik,Mumbai,2,0.487,0.42
+Nashik,Nagpur,0,0.359,0.359
+Nashik,Pune,2,0.359,0.294
+Nashik,Thiruvananthapuram,10,0.193,0.032
+Palamaner,Bengaluru,2,0.325,0.258
+Palamaner,Coimbatore,1,0.687,0.641
+Palamaner,Hyderabad,0,0.602,0.602
+Palamaner,Kochi,2,0.606,0.492
+Palamaner,Madurai,1,0.722,0.705
+Palamaner,Mumbai,1,0.368,0.32
+Palamaner,Nagpur,0,0.417,0.417
+Palamaner,Pune,1,0.297,0.292
+Palamaner,Thiruvananthapuram,7,0.367,0.179
+Pimpalgaon Baswant,Bengaluru,1,0.283,0.265
+Pimpalgaon Baswant,Coimbatore,2,0.338,0.263
+Pimpalgaon Baswant,Hyderabad,1,0.326,0.291
+Pimpalgaon Baswant,Kochi,3,0.336,0.197
+Pimpalgaon Baswant,Madurai,2,0.283,0.206
+Pimpalgaon Baswant,Mumbai,2,0.524,0.427
+Pimpalgaon Baswant,Nagpur,1,0.367,0.359
+Pimpalgaon Baswant,Pune,2,0.374,0.313
+Pimpalgaon Baswant,Thiruvananthapuram,9,0.193,0.018
+Punganur,Bengaluru,1,0.293,0.289
+Punganur,Coimbatore,1,0.666,0.579
+Punganur,Hyderabad,0,0.606,0.606
+Punganur,Kochi,2,0.618,0.517
+Punganur,Madurai,1,0.71,0.695
+Punganur,Mumbai,0,0.367,0.367
+Punganur,Nagpur,1,0.445,0.442
+Punganur,Pune,1,0.318,0.297
+Punganur,Thiruvananthapuram,7,0.436,0.136
