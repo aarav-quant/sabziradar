@@ -3,7 +3,7 @@
 Data Science & Visualization mini project, Aarav Jain (ENG24CT0025), guided by Mr. Sayed Faizan Qaser, Dept. of CST, DSU.
 
 ## Live dashboard
-Deployed on Streamlit Community Cloud (link added after deployment).
+**https://sabziradar.streamlit.app** (Streamlit Community Cloud)
 
 ## Run the dashboard
 ```
