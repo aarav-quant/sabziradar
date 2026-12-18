@@ -1,0 +1,23 @@
+name: SabziRadar weekly update
+on:
+  schedule:
+    - cron: '30 2 * * 1'      # every Monday 08:00 IST
+  workflow_dispatch: {}        # manual "Run workflow" button
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pandas numpy requests
+      - run: python automation/update.py
+        env:
+          DATA_GOV_API_KEY: ${{ secrets.DATA_GOV_API_KEY }}
+      - name: Commit refreshed data
+        run: |
+          git config user.name "sabziradar-bot"; git config user.email "bot@users.noreply.github.com"
+          git add app/data
+          git diff --cached --quiet || (git commit -m "Auto-update prices and risk scores" && git push)
