@@ -83,9 +83,12 @@ def fetch(api_key):
 def append_daily(new):
     p = os.path.join(DATA, 'daily_prices.csv'); d = pd.read_csv(p, parse_dates=['date'])
     if len(new):
-        new = new.groupby(['city','date'], as_index=False).price.mean()
+        agg = {'price': 'mean'}
+        if 'arr' in new: agg['arr'] = 'sum'
+        new = new.groupby(['city','date'], as_index=False).agg(agg)
         new['role'] = new.city.map(lambda c: CITY[c][0]); new['state'] = new.city.map(lambda c: CITY[c][1])
-        new['district'] = new.city.map(lambda c: CITY[c][2]); new['arr'] = np.nan
+        new['district'] = new.city.map(lambda c: CITY[c][2])
+        if 'arr' not in new: new['arr'] = np.nan
         d = pd.concat([d, new[d.columns]]).drop_duplicates(['city','date'], keep='first').sort_values(['city','date'])
         d.to_csv(p, index=False)
     return d
@@ -119,7 +122,7 @@ def score(w, risk_old):
                           'own_vs_med': lp - lp.rolling(12, min_periods=6).median().shift(1)}).join(hub[h])
         f = f.join(rain[c]); f['live_approx'] = 0
         new = f.index > risk_old.date.max()
-        f.loc[new, ['rain_recent4','rain_lag6_4','hub_arr_chg']] = 0.0; f.loc[new, 'live_approx'] = 1
+        f.loc[new, ['rain_recent4','rain_lag6_4']] = 0.0; f.loc[new, 'hub_arr_chg'] = f.loc[new, 'hub_arr_chg'].fillna(0.0); f.loc[new, 'live_approx'] = 1
         fut = pd.concat([lp.shift(-k) for k in range(1, 5)], axis=1).max(axis=1)
         f['y'] = ((fut - lp) >= np.log(1.3)).astype(float); f.loc[fut.isna() | lp.isna(), 'y'] = np.nan
         f['city'] = c; f['price'] = P[c]; out.append(f.reset_index().rename(columns={'index':'date'}))
