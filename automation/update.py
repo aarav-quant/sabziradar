@@ -16,7 +16,6 @@ import numpy as np, pandas as pd, requests
 
 DATA = os.path.join(os.path.dirname(__file__), '..', 'app', 'data')
 RESOURCE = '9ef84268-d588-465a-a308-a864a43d0070'   # data.gov.in "Current daily price of commodities, mandi"
-STATES = ['Andhra Pradesh', 'Karnataka', 'Kerala', 'Maharashtra', 'Tamil Nadu', 'Telangana']
 # city -> (role, state, district, [lowercase substrings of the market name in the API])
 CITY = {
  'Kolar': ('producer','Karnataka','Kolar',['kolar']), 'Chintamani': ('producer','Karnataka','Chikkaballapur',['chintamani']),
@@ -34,28 +33,50 @@ SOUTH = ['Kolar','Chintamani','Madanapalli','Punganur','Palamaner']; WEST = ['Pi
 REGION = {'Bengaluru':'S','Hyderabad':'S','Kochi':'S','Thiruvananthapuram':'S','Coimbatore':'S','Madurai':'S','Nagpur':'S','Mumbai':'W','Pune':'W'}
 FEAT = ['own_chg1','own_chg2','own_vs_med','hub_chg1','hub_chg2','hub_vs_med','hub_arr_chg','rain_recent4','rain_lag6_4']
 
+STATE_ALIAS = {'keralam': 'Kerala', 'kerala': 'Kerala'}   # the API now spells Kerala as "Keralam"
+
+def norm_state(st):
+    return STATE_ALIAS.get(st.strip().lower(), st.strip())
+
 def match_city(state, market):
-    m = market.lower()
+    state = norm_state(state); m = market.lower()
     for c, (_, st, _, keys) in CITY.items():
         if st == state and any(k in m for k in keys): return c
     return None
 
+def api_get(params, tries=4):
+    import time
+    err = None
+    for i in range(tries):
+        try:
+            r = requests.get(f'https://api.data.gov.in/resource/{RESOURCE}', params=params, timeout=45)
+            r.raise_for_status(); return r.json()
+        except requests.RequestException as e:
+            err = e; time.sleep(3 * (i + 1))
+    raise RuntimeError(f'data.gov.in did not respond after {tries} tries: {err}')
+
+def pages(base, max_pages=40):
+    off = 0
+    for _ in range(max_pages):
+        recs = api_get({**base, 'offset': off}).get('records', [])
+        yield from recs
+        if len(recs) < base['limit']: return
+        off += base['limit']
+
 def fetch(api_key):
+    base = {'api-key': api_key, 'format': 'json', 'limit': 500}
+    try:   # fast path: let the server filter by commodity only (state+commodity together is too slow)
+        recs = list(pages({**base, 'filters[commodity]': 'Tomato'}))
+    except RuntimeError as e:
+        print('commodity-filter query failed, falling back to full download:', e)
+        recs = [x for x in pages(base) if str(x.get('commodity', '')).lower() == 'tomato']
     rows = []
-    for st in STATES:
-        off = 0
-        while True:
-            r = requests.get(f'https://api.data.gov.in/resource/{RESOURCE}', timeout=60, params={
-                'api-key': api_key, 'format': 'json', 'limit': 1000, 'offset': off,
-                'filters[commodity]': 'Tomato', 'filters[state]': st})
-            r.raise_for_status(); j = r.json(); recs = j.get('records', [])
-            for x in recs:
-                c = match_city(st, x.get('market', ''))
-                if c and x.get('modal_price') not in (None, '', 'NA'):
-                    rows.append(dict(city=c, date=pd.to_datetime(x['arrival_date'], format='%d/%m/%Y'),
-                                     price=float(x['modal_price']) / 100.0))   # Rs/quintal -> Rs/kg
-            if len(recs) < 1000: break
-            off += 1000
+    for x in recs:
+        c = match_city(x.get('state', ''), x.get('market', ''))
+        if c and x.get('modal_price') not in (None, '', 'NA'):
+            rows.append(dict(city=c, date=pd.to_datetime(x['arrival_date'], format='%d/%m/%Y'),
+                             price=float(x['modal_price']) / 100.0))   # Rs/quintal -> Rs/kg
+    print('tomato records from API:', len(recs), '| matched to your 18 markets:', len(rows))
     return pd.DataFrame(rows)
 
 def append_daily(new):
