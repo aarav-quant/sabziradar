@@ -70,6 +70,7 @@ def fetch(api_key):
     except RuntimeError as e:
         print('commodity-filter query failed, falling back to full download:', e)
         recs = [x for x in pages(base) if str(x.get('commodity', '')).lower() == 'tomato']
+    recs = [x for x in recs if str(x.get('commodity', '')).lower() == 'tomato']
     rows = []
     for x in recs:
         c = match_city(x.get('state', ''), x.get('market', ''))
